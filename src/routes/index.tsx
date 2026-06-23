@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import rawHtml from "../../public/index.html?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,21 +14,13 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  // The real site is the plain-HTML build under /public. We render it inside an
-  // iframe so the preview shows the exact same page that GitHub Pages will serve
-  // (just upload the contents of /public to the repo root — no build step, no
-  // redirects, no framework needed).
-  const ref = useRef<HTMLIFrameElement>(null);
-  useEffect(() => {
-    // Write the static HTML directly so relative asset paths (css/, js/, images/)
-    // resolve against the current origin's /public assets served by Vite.
-    const iframe = ref.current;
-    if (!iframe) return;
-    iframe.srcdoc = rawHtml;
-  }, []);
+  // The real site is the plain-HTML build under /public/. Vite serves those
+  // files at the origin root in dev, and on GitHub Pages you just upload the
+  // contents of /public/ to your repo — no build step, no redirects, no
+  // framework involved.
   return (
     <iframe
-      ref={ref}
+      src="/index.html"
       title="Aroma Shirley"
       style={{ border: 0, width: "100vw", height: "100vh", display: "block" }}
     />
