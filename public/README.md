@@ -12,7 +12,7 @@ Drop the files on any static host (GitHub Pages, Netlify, Cloudflare Pages, S3�
 ├── css/
 │   └── styles.css    ← design system + responsive styles
 ├── js/
-│   └── script.js     ← nav, scroll-reveal, lightbox, contact form
+│   └── script.js     ← nav, scroll-reveal and lightbox
 ├── images/           ← all photographs (replace with your own)
 └── README.md
 ```
@@ -49,34 +49,12 @@ Open `index.html` and find the `<!-- MENU -->` section. Each menu highlight
 is a `<article class="card">` — copy/paste a card to add a new highlight,
 or edit the `<h3>` and `<p>` inside an existing one.
 
-## Connecting the contact form
+## Contact links
 
-The form is currently a placeholder. Connect it to a free static-form service:
-
-### Option A — Formspree
-1. Create a form at [formspree.io](https://formspree.io) → copy your form ID.
-2. In `index.html`, change:
-   ```html
-   <form class="contact-form" id="contactForm" action="#" method="POST" novalidate>
-   ```
-   to:
-   ```html
-   <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR-ID" method="POST" novalidate>
-   ```
-3. Submissions will arrive in your Formspree inbox — no other change needed.
-
-### Option B — EmailJS
-1. Sign up at [emailjs.com](https://www.emailjs.com), create a service + template.
-2. Add the EmailJS SDK before `js/script.js` in `index.html`:
-   ```html
-   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser/dist/email.min.js"></script>
-   ```
-3. In `js/script.js`, inside the form submit handler, replace the AJAX block with:
-   ```js
-   emailjs.send("SERVICE_ID", "TEMPLATE_ID", data, "PUBLIC_KEY")
-     .then(function(){ $status.text("Thanks! We'll be in touch."); $form[0].reset(); })
-     .catch(function(){ $status.text("Sorry, something went wrong."); });
-   ```
+The site has no contact form, form-processing code, email-sending service or
+email credentials. Visitors use the **Call** and **Email us** buttons, which open
+their device's phone or email app. Update the `tel:` and `mailto:` links in
+`index.html` if the café's contact details change.
 
 ## SEO & accessibility
 

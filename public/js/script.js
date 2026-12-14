@@ -1,5 +1,5 @@
 /* Aroma Shirley — site script (jQuery)
-   Lightweight: sticky nav, mobile menu, scroll reveal, lightbox, contact form stub.
+   Lightweight: sticky nav, mobile menu, scroll reveal and lightbox.
 */
 (function ($) {
   "use strict";
@@ -91,46 +91,5 @@
       if (e.key === "ArrowRight") show(idx + 1);
     });
 
-    // Contact form — client-only stub.
-    // TO CONNECT FORMSPREE: set <form action="https://formspree.io/f/XXXX">,
-    // and the AJAX submit below will post JSON to that endpoint.
-    // TO CONNECT EMAILJS: include their SDK and replace the body below.
-    $("#contactForm").on("submit", function (e) {
-      e.preventDefault();
-      var $form = $(this);
-      var $status = $("#formStatus");
-      var action = $form.attr("action");
-      var data = {};
-      $form.serializeArray().forEach(function (f) { data[f.name] = f.value; });
-
-      if (!data.name || !data.email || !data.message) {
-        $status.text("Please fill in your name, email and message.");
-        return;
-      }
-
-      if (!action || action === "#") {
-        // No backend connected yet — placeholder behaviour.
-        $status.text("Thanks " + data.name + " — your message would now be sent (connect Formspree or EmailJS to enable).");
-        this.reset();
-        return;
-      }
-
-      $status.text("Sending…");
-      $.ajax({
-        url: action,
-        method: "POST",
-        data: JSON.stringify(data),
-        contentType: "application/json",
-        dataType: "json",
-        headers: { Accept: "application/json" }
-      })
-        .done(function () {
-          $status.text("Thanks! We'll be in touch shortly.");
-          $form[0].reset();
-        })
-        .fail(function () {
-          $status.text("Sorry, something went wrong. Please call us on 023 8178 2500.");
-        });
-    });
   });
 })(jQuery);
